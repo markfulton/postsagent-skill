@@ -34,6 +34,7 @@ Recommended first step whenever the user wants a post and has not said what it s
 | Tool | What it does | Credits |
 | --- | --- | --- |
 | `trends_list` | With no arguments: the niches (`ai-tech`, `marketing`, `business`, `real-estate`, `fitness`, `finance`) and when each was last updated. With `niche`: this week's viral posts in it, strongest first. | 0 for the niches. 1 for a niche |
+| `search_posts` | Paid plans. Searches public posts live on `tiktok`, `instagram`, `youtube`, `linkedin`, `twitter` or `threads` for a phrase (`query`), strongest first. Optional `period` (`week`, `month`, `any`) and `limit` (1 to 20). | 2 a search. 0 when nothing is found |
 
 Each post in a niche's list has `hook` (its opening line), `format`, `platform`, `author`, `metrics` (views, likes, comments, shares, saves as read on the post's page), `how_viral` (the same in one line), `why_it_worked`, `angle` (how to make an original post from it), `url` and `screenshot_url`. Optional arguments: `platform` to keep one network, `limit` (1 to 10).
 
@@ -43,6 +44,8 @@ How to use it:
 2. Show the user two or three posts that fit, each with its hook, its numbers and its link. Do not paste the whole list.
 3. When they pick one, write an original post on their own topic that borrows the idea or the structure. Never copy another account's words, and do not present the numbers as the user's own.
 4. Continue with `post_validate` and `post_create` below.
+
+Use `search_posts` when the user names a topic the weekly lists do not cover, or wants what is working right now on one network. Each result has `text`, `author`, `url`, `posted_at`, `metrics` and `how_viral`. The same rule applies: ideas and structure only, never the words.
 
 The lists are collected once a week, so one call per niche per week is enough. The numbers were read when the list was collected and have changed since.
 

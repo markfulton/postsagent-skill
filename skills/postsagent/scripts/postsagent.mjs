@@ -18,7 +18,7 @@ const KEY = process.env.POSTSAGENT_API_KEY;
 
 const TOOLS = [
   "whoami", "pricing", "credits_balance", "credits_buy", "accounts_list", "accounts_connect", "accounts_disconnect", "pinterest_boards",
-  "post_validate", "post_create", "post_schedule", "posts_list", "post_get", "post_cancel", "media_upload_url", "activity_list",
+  "trends_list", "post_validate", "post_create", "post_schedule", "posts_list", "post_get", "post_cancel", "media_upload_url", "activity_list",
   "comments_list", "comment_reply", "comment_hide", "comment_delete",
   "messages_list", "messages_get", "message_send",
   "analytics_post", "analytics_posts", "analytics_followers", "instagram_insights", "instagram_demographics",

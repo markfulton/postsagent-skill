@@ -21,7 +21,7 @@
   <img alt="Stars" src="https://img.shields.io/github/stars/markfulton/postsagent-skill?style=flat-square&color=2563ff&logo=github&logoColor=white&label=Stars">
   <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-4fa9ff?style=flat-square">
   <img alt="Agent Skill format" src="https://img.shields.io/badge/Agent_Skill-SKILL.md-2563ff?style=flat-square">
-  <img alt="28 tools" src="https://img.shields.io/badge/Tools-28-4fa9ff?style=flat-square">
+  <img alt="29 tools" src="https://img.shields.io/badge/Tools-29-4fa9ff?style=flat-square">
   <img alt="10 networks" src="https://img.shields.io/badge/Networks-10-2563ff?style=flat-square">
   <img alt="No dependencies, Node 18 or newer" src="https://img.shields.io/badge/Dependencies-none-4fa9ff?style=flat-square">
 </p>
@@ -50,7 +50,7 @@ You ask in plain words. Your agent does the posting.
   <img src="assets/demo.webp" width="838" alt="You: Post our launch note to LinkedIn, X and Threads tomorrow at 9. Your agent: Scheduled for tomorrow at 9:00 AM. 3 networks, 4 credits.">
 </p>
 
-The skill teaches your agent 28 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
+The skill teaches your agent 29 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
 
 ## Install in two steps
 
@@ -68,6 +68,7 @@ Ready on Claude Code, Codex, Cursor, Antigravity, OpenClaw, Hermes, OpenCode, Gr
 
 ## Things to ask
 
+- "What is going viral in marketing this week? Draft a post for us from the best one."
 - "Post this to LinkedIn and X now: We shipped dark mode today."
 - "Schedule these five posts for 9 AM each day next week on Threads and Bluesky."
 - "Upload demo.mp4 and publish it to TikTok, Instagram and YouTube."
@@ -110,7 +111,7 @@ PostsAgent is also a remote MCP server with browser sign-in, so there is no key 
 https://postsagent.com/mcp
 ```
 
-The MCP server and this skill run the same 28 tools. Use whichever your agent app handles best.
+The MCP server and this skill run the same 29 tools. Use whichever your agent app handles best.
 
 ## What is in this repository
 

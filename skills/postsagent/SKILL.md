@@ -1,6 +1,6 @@
 ---
 name: postsagent
-description: Publish, schedule and draft social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent. Finds what is going viral this week in the user's niche, with hooks and numbers, before a post is written. Also reads and answers comments, reads and sends direct messages on Instagram and X, and reports post results and follower counts. Use it when the user asks to post, schedule, cross-post, find what to post about or what is trending, check what was published, reply to comments, check a post's numbers, or manage connected social accounts.
+description: Publish, schedule and draft social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent. Finds what is going viral this week in the user's niche, with hooks and numbers, and searches public posts live on six networks, before a post is written. Also reads and answers comments, reads and sends direct messages on Instagram and X, and reports what is working: results for each post, an account's posts ranked by a metric, follower counts and Instagram audience data. Use it when the user asks to post, schedule, cross-post, find what to post about or what is trending, search a network for a topic, check what was published, reply to comments, check a post's numbers or which posts worked, or manage connected social accounts.
 ---
 
 # PostsAgent
@@ -33,10 +33,10 @@ Recommended first step whenever the user wants a post and has not said what it s
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
-| `trends_list` | With no arguments: the niches (`ai-tech`, `marketing`, `business`, `real-estate`, `fitness`, `finance`) and when each was last updated. With `niche`: this week's viral posts in it, strongest first. | 0 for the niches. 1 for a niche |
+| `trends_list` | With no arguments: the niches (`ai-tech`, `marketing`, `business`, `real-estate`, `fitness`, `finance`, `self-improvement`) and when each was last updated. With `niche`: this week's viral posts in it, strongest first. | 0 for the niches. 1 for a niche |
 | `search_posts` | Paid plans. Searches public posts live on `tiktok`, `instagram`, `youtube`, `linkedin`, `twitter` or `threads` for a phrase (`query`), strongest first. Optional `period` (`week`, `month`, `any`) and `limit` (1 to 20). | 2 a search. 0 when nothing is found |
 
-Each post in a niche's list has `hook` (its opening line), `format`, `platform`, `author`, `metrics` (views, likes, comments, shares, saves as read on the post's page), `how_viral` (the same in one line), `why_it_worked`, `angle` (how to make an original post from it), `url` and `screenshot_url`. Optional arguments: `platform` to keep one network, `limit` (1 to 10).
+Each post in a niche's list has `hook` (the first words a viewer hears or reads), `hook_kind` (`spoken`, `on_screen`, `first_line` or `title`: where the hook came from), `caption` (the post's own caption or title), `format`, `platform`, `author`, `metrics` (views, likes, comments, shares, saves as read on the post's page), `how_viral` (the same in one line), `why_it_worked`, `angle` (how to make an original post from it), `url` and `screenshot_url`. Optional arguments: `platform` to keep one network, `limit` (1 to 15).
 
 How to use it:
 
@@ -126,12 +126,19 @@ Instagram delivers a message only within 24 hours of that person's last message 
 | Tool | What it does | Credits |
 | --- | --- | --- |
 | `analytics_post` | Impressions, reach, likes, comments, shares, saves, clicks and views for one post, in total and per network. | 1 |
-| `analytics_posts` | An account's posts with their numbers for a date range (`from`, `to` as YYYY-MM-DD), sortable by a metric. | 1 |
+| `analytics_posts` | An account's posts with their numbers for a date range (`from`, `to` as YYYY-MM-DD, 90 days back by default). `sort_by` takes `date`, `likes`, `comments`, `impressions`, `views`, `shares`, `saves`, `clicks` or `engagement`, with `order` (`asc`, `desc`) and `limit` (1 to 100). | 1 |
 | `analytics_followers` | Follower count. Facebook, Instagram, LinkedIn company pages, YouTube, Pinterest, Bluesky. | 1 |
-| `instagram_insights` | Account numbers for an Instagram professional account, up to 90 days. | 1 |
+| `instagram_insights` | Reach, views, accounts engaged and interactions for an Instagram professional account, for a range of up to 90 days (`since`, `until`). | 1 |
 | `instagram_demographics` | Age, city, country and gender of an Instagram audience. | 1 |
 
 Networks report these numbers late, some by up to 48 hours.
+
+When the user asks what is working:
+
+1. Call `analytics_posts` for the account with a date range and `sort_by` set to the number they care about (`engagement` when they do not say).
+2. Show the three strongest and the three weakest posts with their numbers and links, and say what the strong ones share: the format, the opening line, the day or the hour.
+3. For one post in detail, call `analytics_post`.
+4. To plan the next post, set those findings beside `trends_list` for the user's niche, then write from both.
 
 ## Errors
 

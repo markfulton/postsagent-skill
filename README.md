@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">The open source skill that lets your AI agent run your social accounts.</h3>
-<p align="center">It publishes and schedules posts on ten networks, then answers the comments and reads the results.<br>One small script. No packages to install.</p>
+<p align="center">It finds what is going viral in your niche, searches six networks for any topic, publishes and schedules on ten,<br>then answers the comments and shows you what is working. One small script. No packages to install.</p>
 
 <p align="center">
   <a href="https://postsagent.com/?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=nav-site"><strong>Website</strong></a>
@@ -52,6 +52,47 @@ You ask in plain words. Your agent does the posting.
 
 The skill teaches your agent 30 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
 
+### One skill, five jobs
+
+| Job | What your agent does | Tools |
+| --- | --- | :---: |
+| **Find what to post** | Reads the posts that went viral in your niche this week. Each one comes with its hook, its numbers, why it worked, an angle for your own post and a screenshot. | 1 |
+| **Search any topic** | Searches public posts live on TikTok, Instagram, YouTube, LinkedIn, X and Threads, and returns the strongest ones with their numbers. | 1 |
+| **Post** | Publishes, schedules and drafts on ten networks. Every post is checked against the network's rules first. | 8 |
+| **Answer** | Reads and answers comments on six networks, and direct messages on Instagram and X. | 7 |
+| **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts and Instagram audience data. | 5 |
+
+Eight more tools cover accounts, credits, prices and the activity feed. That is 30 in all, the same 30 the MCP server runs.
+
+## Know what to post
+
+**Weekly trends.** Every week PostsAgent collects the posts that went viral in seven niches: AI and tech, marketing and social media, small business and startups, real estate, health and fitness, personal finance, and self-improvement and productivity. Your agent reads the list for your niche, shows you two or three that fit, and writes an original post that uses the same idea. It never copies the words.
+
+Each post in a list has:
+
+- the hook, which is the first thing said, shown on screen or written, and which of those it is
+- the views, likes, comments, shares and saves read on the post's page
+- why it worked, and an angle for a post of your own
+- the link and a screenshot, so you can check it against the live post
+
+A niche's list costs 1 credit, and the free starting credits cover it.
+
+**Live search.** When your topic is not in the weekly lists, your agent searches public posts on TikTok, Instagram, YouTube, LinkedIn, X or Threads for any phrase, for this week, this month or any time. It gets back the strongest posts with their opening text, author, link and numbers. A search costs 2 credits, and nothing when it finds no posts. Live search comes with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=search-plans).
+
+## See what is working
+
+Your agent reads the results of what you posted and tells you which posts to repeat.
+
+| Ask for | What comes back |
+| --- | --- |
+| One post's results | Impressions, reach, likes, comments, shares, saves, clicks and views, in total and for each network. |
+| An account's posts, ranked | Every post in a date range with its numbers, sorted by likes, comments, impressions, views, shares, saves, clicks or engagement. |
+| Follower count | The current count on Facebook, Instagram, LinkedIn company pages, YouTube, Pinterest and Bluesky. |
+| Instagram account numbers | Reach, views, accounts engaged and interactions, for a range of up to 90 days. |
+| Instagram audience | The age, city, country and gender of your followers. |
+
+Each of these costs 1 credit and comes with a paid plan. Your [dashboard](https://postsagent.com/dashboard/analytics) also charts every connected account over time: followers, engagement rate, and the likes, comments and views a post gets.
+
 ## Install in two steps
 
 **1. Get a key.** Create a free account at [postsagent.com](https://postsagent.com/login?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=install-key), connect your social accounts in the browser, and create an API key. A new account starts with 25 credits and room for 3 accounts. No card.
@@ -68,32 +109,43 @@ Ready on Claude Code, Codex, Cursor, Antigravity, OpenClaw, Hermes, OpenCode, Gr
 
 ## Things to ask
 
+Find what to post:
+
 - "What is going viral in marketing this week? Draft a post for us from the best one."
+- "Show me this week's real estate posts that went viral on TikTok, with their hooks."
 - "Search TikTok for home workout posts from this week. What do the top three have in common?"
+
+Post it:
+
 - "Post this to LinkedIn and X now: We shipped dark mode today."
 - "Schedule these five posts for 9 AM each day next week on Threads and Bluesky."
 - "Upload demo.mp4 and publish it to TikTok, Instagram and YouTube."
+
+Answer and review:
+
 - "Show me the comments on yesterday's LinkedIn post and draft a reply to each."
-- "Which of last month's Instagram posts reached the most people?"
+- "Rank last month's Instagram posts by engagement. What do the top three have in common?"
+- "How did Tuesday's launch post do on each network?"
+- "Who follows us on Instagram? Give me the age groups and the top cities."
 
 ## Networks
 
-| Network | Publish, schedule, draft | Comments | Direct messages | Follower count |
-| --- | :---: | :---: | :---: | :---: |
-| X | ✓ | ✓ | ✓ | |
-| LinkedIn | ✓ | ✓ | | ✓ |
-| Instagram | ✓ | ✓ | ✓ | ✓ |
-| Facebook | ✓ | ✓ | | ✓ |
-| Threads | ✓ | ✓ | | |
-| Bluesky | ✓ | | | ✓ |
-| TikTok | ✓ | | | |
-| YouTube | ✓ | ✓ | | ✓ |
-| Pinterest | ✓ | | | ✓ |
-| Google Business | ✓ | | | |
+| Network | Publish, schedule, draft | Live search | Comments | Direct messages | Follower count |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| X | ✓ | ✓ | ✓ | ✓ | |
+| LinkedIn | ✓ | ✓ | ✓ | | ✓ |
+| Instagram | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Facebook | ✓ | | ✓ | | ✓ |
+| Threads | ✓ | ✓ | ✓ | | |
+| Bluesky | ✓ | | | | ✓ |
+| TikTok | ✓ | ✓ | | | |
+| YouTube | ✓ | ✓ | ✓ | | ✓ |
+| Pinterest | ✓ | | | | ✓ |
+| Google Business | ✓ | | | | |
 
 Post results cover impressions, reach, likes, comments, shares, saves, clicks and views, in total and for each network.
 
-Posting, scheduling and drafts work on every account. Comments, direct messages and results come with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=networks-plans).
+Posting, scheduling, drafts and the weekly trends work on every account. Live search, comments, direct messages and results come with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=networks-plans).
 
 ## Built to hand to an agent
 
@@ -113,6 +165,22 @@ https://postsagent.com/mcp
 ```
 
 The MCP server and this skill run the same 30 tools. Use whichever your agent app handles best.
+
+<details>
+<summary><strong>All 30 tools</strong></summary>
+
+<br>
+
+| Job | Tools |
+| --- | --- |
+| Find what to post | `trends_list`, `search_posts` |
+| Post | `post_validate`, `post_create`, `post_schedule`, `post_get`, `posts_list`, `post_cancel`, `media_upload_url`, `pinterest_boards` |
+| Comments | `comments_list`, `comment_reply`, `comment_hide`, `comment_delete` |
+| Direct messages | `messages_list`, `messages_get`, `message_send` |
+| Results | `analytics_post`, `analytics_posts`, `analytics_followers`, `instagram_insights`, `instagram_demographics` |
+| Accounts and credits | `whoami`, `accounts_list`, `accounts_connect`, `accounts_disconnect`, `credits_balance`, `credits_buy`, `pricing`, `activity_list` |
+
+</details>
 
 ## What is in this repository
 

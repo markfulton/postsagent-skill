@@ -79,6 +79,7 @@ Rules that matter:
 - Always pass `idempotency_key` on `post_create`. The same key returns the same post and never charges twice, so a retry is safe.
 - A time without an offset is refused. Use the user's time zone.
 - Run `post_validate` first when a post goes to several networks. It lists every problem in one call.
+- When the user runs more than one brand, their accounts are sorted into groups. Pass `group` (the group's name from `accounts_list`) on `post_validate` and `post_create`; a destination that names only a network then means that network's account in that group.
 - Credits are returned for any network that fails and for scheduled posts that are canceled.
 - Platform names: `twitter` (X), `linkedin`, `instagram`, `facebook`, `threads`, `bluesky`, `tiktok`, `youtube`, `pinterest`, `googlebusiness`.
 
@@ -87,8 +88,8 @@ Rules that matter:
 | Tool | What it does |
 | --- | --- |
 | `whoami` | Workspace, plan, balance, connected accounts, permissions. |
-| `accounts_list` | Connected accounts with their ids. |
-| `accounts_connect` | A link the user opens to connect one network. An agent cannot finish this step. |
+| `accounts_list` | Connected accounts with their ids. When the workspace sorts its accounts into groups (brands or clients), each account shows its group; pass `group` to list one group. |
+| `accounts_connect` | A link the user opens to connect one network. An agent cannot finish this step. Pass `group` to file the new account under a group. |
 | `accounts_disconnect` | Removes one account. Ask the user first. |
 | `credits_balance` | Balance and the last ten movements. |
 | `credits_buy` | A checkout link for a top-up. Give it to the user. |

@@ -1,0 +1,12 @@
+{
+  "name": "postsagent",
+  "owner": { "name": "Mark Fulton", "url": "https://github.com/markfulton" },
+  "metadata": { "description": "PostsAgent for Claude: publish, schedule and review social posts on ten networks." },
+  "plugins": [
+    {
+      "name": "postsagent",
+      "source": "./plugins/claude",
+      "description": "Publish and schedule social posts on ten networks, find post ideas, answer comments and review results."
+    }
+  ]
+}

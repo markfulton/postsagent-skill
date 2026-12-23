@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postsagent": {
+      "type": "http",
+      "url": "https://postsagent.com/mcp"
+    }
+  }
+}

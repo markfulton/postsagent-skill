@@ -21,7 +21,7 @@
   <img alt="Stars" src="https://img.shields.io/github/stars/markfulton/postsagent-skill?style=flat-square&color=2563ff&logo=github&logoColor=white&label=Stars">
   <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-4fa9ff?style=flat-square">
   <img alt="Agent Skill format" src="https://img.shields.io/badge/Agent_Skill-SKILL.md-2563ff?style=flat-square">
-  <img alt="30 tools" src="https://img.shields.io/badge/Tools-30-4fa9ff?style=flat-square">
+  <img alt="33 tools" src="https://img.shields.io/badge/Tools-33-4fa9ff?style=flat-square">
   <img alt="10 networks" src="https://img.shields.io/badge/Networks-10-2563ff?style=flat-square">
   <img alt="No dependencies, Node 18 or newer" src="https://img.shields.io/badge/Dependencies-none-4fa9ff?style=flat-square">
 </p>
@@ -50,19 +50,20 @@ You ask in plain words. Your agent does the posting.
   <img src="assets/demo.webp" width="838" alt="You: Post our launch note to LinkedIn, X and Threads tomorrow at 9. Your agent: Scheduled for tomorrow at 9:00 AM. 3 networks, 4 credits.">
 </p>
 
-The skill teaches your agent 30 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
+The skill teaches your agent 33 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
 
-### One skill, five jobs
+### One skill, six jobs
 
 | Job | What your agent does | Tools |
 | --- | --- | :---: |
 | **Find what to post** | Reads the posts that went viral in your niche this week. Each one comes with its hook, its numbers, why it worked, an angle for your own post and a screenshot. | 1 |
 | **Search any topic** | Searches public posts live on TikTok, Instagram, YouTube, LinkedIn, X and Threads, and returns the strongest ones with their numbers. | 1 |
 | **Post** | Publishes, schedules and drafts on ten networks. Every post is checked against the network's rules first. | 8 |
+| **Reach a personal profile** | Fills the post box on a personal Facebook timeline in your own browser, where no API can post. One click publishes it. | 3 |
 | **Answer** | Reads and answers comments on six networks, and direct messages on Instagram and X. | 7 |
 | **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts and Instagram audience data. | 5 |
 
-Eight more tools cover accounts, credits, prices and the activity feed. That is 30 in all, the same 30 the MCP server runs.
+Eight more tools cover accounts, credits, prices and the activity feed. That is 33 in all, the same 33 the MCP server runs.
 
 ## Know what to post
 
@@ -78,6 +79,17 @@ Each post in a list has:
 A niche's list costs 1 credit, and the free starting credits cover it.
 
 **Live search.** When your topic is not in the weekly lists, your agent searches public posts on TikTok, Instagram, YouTube, LinkedIn, X or Threads for any phrase, for this week, this month or any time. It gets back the strongest posts with their opening text, author, link and numbers. A search costs 2 credits, and nothing when it finds no posts. Live search comes with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=search-plans).
+
+## Post to a personal Facebook profile
+
+Facebook has no API for personal profiles, so posting tools stop at Pages. This skill goes the rest of the way to the timeline.
+
+Say "put this on my personal Facebook profile" and the agent opens Facebook in the browser where you are already signed in. It clicks the post box on the timeline and puts in the text and the image. Then it shows you a screenshot of the finished post. One click on Post publishes it.
+
+- Before it adds a word, the agent checks that the open composer is the personal timeline. It refuses a group composer or a Page composer.
+- You stay signed in the way you already are. The agent never sees a password.
+- A profile post costs 0 credits.
+- In an agent app with no browser control, the agent hands over the final text and the image, ready to paste.
 
 ## See what is working
 
@@ -164,10 +176,10 @@ PostsAgent is also a remote MCP server with browser sign-in, so there is no key 
 https://postsagent.com/mcp
 ```
 
-The MCP server and this skill run the same 30 tools. Use whichever your agent app handles best.
+The MCP server and this skill run the same 33 tools. Use whichever your agent app handles best.
 
 <details>
-<summary><strong>All 30 tools</strong></summary>
+<summary><strong>All 33 tools</strong></summary>
 
 <br>
 
@@ -175,6 +187,7 @@ The MCP server and this skill run the same 30 tools. Use whichever your agent ap
 | --- | --- |
 | Find what to post | `trends_list`, `search_posts` |
 | Post | `post_validate`, `post_create`, `post_schedule`, `post_get`, `posts_list`, `post_cancel`, `media_upload_url`, `pinterest_boards` |
+| Personal profile | `profile_post_stage`, `profile_post_update`, `profile_posts_list` |
 | Comments | `comments_list`, `comment_reply`, `comment_hide`, `comment_delete` |
 | Direct messages | `messages_list`, `messages_get`, `message_send` |
 | Results | `analytics_post`, `analytics_posts`, `analytics_followers`, `instagram_insights`, `instagram_demographics` |
@@ -188,6 +201,8 @@ The MCP server and this skill run the same 30 tools. Use whichever your agent ap
 | --- | --- |
 | [`skills/postsagent/SKILL.md`](skills/postsagent/SKILL.md) | The skill: every tool, what it costs, the rules that matter and how to read an error. |
 | [`skills/postsagent/scripts/postsagent.mjs`](skills/postsagent/scripts/postsagent.mjs) | One file that calls the PostsAgent REST API. Node 18 or newer, no dependencies. Read it in two minutes. |
+| [`skills/postsagent/references/facebook-profile-staging.md`](skills/postsagent/references/facebook-profile-staging.md) | The steps your agent follows to fill the post box on a personal Facebook timeline. |
+| [`skills/postsagent/scripts/facebook-composer.js`](skills/postsagent/scripts/facebook-composer.js) | The page script for those steps. It checks the composer and inserts the text. It clicks nothing and sends nothing anywhere. |
 | [`INSTALL.md`](INSTALL.md) | The steps your agent follows to install the skill. |
 
 <details>

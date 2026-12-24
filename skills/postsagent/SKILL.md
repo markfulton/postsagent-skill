@@ -1,6 +1,6 @@
 ---
 name: postsagent
-description: Publish, schedule and draft social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent. Finds what is going viral this week in the user's niche, with hooks and numbers, and searches public posts live on six networks, before a post is written. Also reads and answers comments, reads and sends direct messages on Instagram and X, and reports what is working: results for each post, an account's posts ranked by a metric, follower counts and Instagram audience data. Use it when the user asks to post, schedule, cross-post, find what to post about or what is trending, search a network for a topic, check what was published, reply to comments, check a post's numbers or which posts worked, or manage connected social accounts.
+description: Publish, schedule and draft social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent. Finds what is going viral this week in the user's niche, with hooks and numbers, and searches public posts live on six networks, before a post is written. Stages a post on the user's personal Facebook profile, where no API can publish, by filling the composer in the user's own browser for them to post. Also reads and answers comments, reads and sends direct messages on Instagram and X, and reports what is working: results for each post, an account's posts ranked by a metric, follower counts and Instagram audience data. Use it when the user asks to post, schedule, cross-post, find what to post about or what is trending, search a network for a topic, post to their personal Facebook profile or timeline, check what was published, reply to comments, check a post's numbers or which posts worked, or manage connected social accounts.
 ---
 
 # PostsAgent
@@ -60,7 +60,7 @@ The lists are collected once a week, so one call per niche per week is enough. T
 | `posts_list` | Recent posts, with a status filter. | 0 |
 | `post_cancel` | Cancels a scheduled post (credits returned) or a draft. | 0 |
 | `media_upload_url` | Returns an upload address and the public URL for a local file up to 4 MB. `upload` in the script does both steps. | 0 |
-| `pinterest_boards` | Boards of a Pinterest account. A Pinterest post needs `options.boardId`. | 0 |
+| `pinterest_boards` | Boards of a Pinterest account. A Pinterest post needs `options.boardId`, and a video Pin also needs `options.coverImageUrl`. | 0 |
 
 A post looks like this:
 
@@ -82,6 +82,57 @@ Rules that matter:
 - When the user runs more than one brand, their accounts are sorted into groups. Pass `group` (the group's name from `accounts_list`) on `post_validate` and `post_create`; a destination that names only a network then means that network's account in that group.
 - Credits are returned for any network that fails and for scheduled posts that are canceled.
 - Platform names: `twitter` (X), `linkedin`, `instagram`, `facebook`, `threads`, `bluesky`, `tiktok`, `youtube`, `pinterest`, `googlebusiness`.
+
+### Pinterest
+
+Every Pin needs a board. Call `pinterest_boards`, pick the board the user named, and pass its id as `options.boardId` on the Pinterest destination.
+
+A video Pin also needs a cover image. Pinterest refuses a video without one. Pass `options.coverImageUrl`, a public https address of an image:
+
+1. Use the cover the user gave. If they gave none, ask for one, or take a frame from the video when you can work with the file.
+2. If the image is a local file, host it with `media_upload_url` (or `upload` in the script) and use the public URL it returns.
+3. Put the address in the Pinterest destination's options. Other networks in the same post ignore it.
+
+```json
+{
+  "text": "The planner in two minutes.",
+  "destinations": [
+    { "platform": "pinterest", "options": { "boardId": "1234567890", "coverImageUrl": "https://example.com/planner-cover.jpg" } },
+    { "platform": "instagram" }
+  ],
+  "media": [{ "type": "video", "url": "https://example.com/planner.mp4" }],
+  "when": "now",
+  "idempotency_key": "planner-video"
+}
+```
+
+`post_validate` reports a missing board or a missing cover before any credit is spent. When there is no cover and the user does not want to supply one, leave Pinterest out of the post and tell them why. An image Pin needs only the board.
+
+## Personal Facebook profile
+
+The `facebook` platform above is a Facebook Page. Facebook gives no API for posting to a personal profile, so those posts are staged: you fill the post composer in the user's own signed-in browser, and the user presses Post.
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `profile_post_stage` | Saves a post for the user's personal profile and returns its `id` with the steps. Takes `text`, optional `media` and `idempotency_key`. Sends nothing to Facebook. | 0 |
+| `profile_post_update` | Records the state: `staged` (the composer is filled in), `posted` (the user pressed Post, with `url` when they give the link) or `canceled`. | 0 |
+| `profile_posts_list` | Posts saved for staging with their state. Pass `id` for one. | 0 |
+
+Use it when the user says profile, personal profile, timeline or "my own Facebook". When they say Page, or name a business Page, use `post_create` with `facebook`. If you cannot tell which, ask.
+
+Before the first staging in a session, read `references/facebook-profile-staging.md` in this skill and follow it step by step. The short form:
+
+1. Agree the final text and image with the user, then call `profile_post_stage`.
+2. In one tab of a browser where the user is signed in, open `https://www.facebook.com/`. It is the only address you type.
+3. Click the box at the top of the feed to open the composer.
+4. Run `scripts/facebook-composer.js` as page script and check that this is the user's own timeline composer: no `/groups/` in the address, the user's name, an audience selector, no group or Page name, an empty text area.
+5. Insert the text with `__paStage.insert`. Never press Enter.
+6. Add the image through the composer's file input with your browser control's file upload.
+7. Take a screenshot, show it, and call `profile_post_update` with `staged`. Never click Post.
+
+A sign-in page or a security check means stop: the user signs in themselves, and you never handle a password or a code. With no browser control, hand the user the final text, the image and one line on where to paste them; the reference file has the wording.
+
+A post for several networks and the personal profile is two calls: `post_create` for the networks, `profile_post_stage` for the profile.
 
 ## Accounts and credits
 

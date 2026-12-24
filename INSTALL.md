@@ -4,7 +4,7 @@ This page is written for the AI agent doing the install. Follow the steps in ord
 
 ## 1. Put the skill in place
 
-Copy the folder `skills/postsagent` from this repository into your skills folder. Keep the folder name `postsagent`. It holds `SKILL.md` and `scripts/postsagent.mjs`. Nothing else in this repository is needed.
+Copy the folder `skills/postsagent` from this repository into your skills folder. Keep the folder name `postsagent`. It holds `SKILL.md`, the `scripts` folder and the `references` folder. Copy all of it. Nothing else in this repository is needed.
 
 | Agent app | Skills folder for every project |
 | --- | --- |

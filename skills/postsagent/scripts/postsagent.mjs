@@ -18,7 +18,7 @@ const KEY = process.env.POSTSAGENT_API_KEY;
 
 const TOOLS = [
   "whoami", "pricing", "credits_balance", "credits_buy", "accounts_list", "accounts_connect", "accounts_disconnect", "pinterest_boards",
-  "trends_list", "search_posts", "post_validate", "post_create", "post_schedule", "posts_list", "post_get", "post_cancel", "media_upload_url", "activity_list",
+  "trends_list", "search_posts", "post_validate", "post_create", "post_schedule", "posts_list", "post_get", "post_cancel", "media_upload_url", "media_upload_status", "activity_list",
   "profile_post_stage", "profile_post_update", "profile_posts_list",
   "comments_list", "comment_reply", "comment_hide", "comment_delete",
   "messages_list", "messages_get", "message_send",
@@ -65,7 +65,13 @@ async function upload(file) {
   const made = await call("media_upload_url", { filename: path.basename(file), mime_type: type, size_bytes: size });
   if (!made.ok) out(made.body, 1);
   const put = await fetch(made.body.upload_url, { method: "PUT", headers: { "content-type": type }, body: await readFile(file) });
-  if (!put.ok) fail("upload_failed", `The upload answered ${put.status}. Files over 4 MB need a public https URL instead.`);
+  if (!put.ok) fail("upload_failed", `The upload answered ${put.status}. ${made.body.max_size ?? ""}`.trim());
+  // A file above 4 MB is checked after it arrives; the check says at once if it was refused.
+  if (size > 4 * 1024 * 1024) {
+    const checked = await call("media_upload_status", { upload: made.body.public_url });
+    if (!checked.ok) out(checked.body, 1);
+    if (checked.body.status !== "ready") fail("upload_failed", checked.body.message ?? "The file did not arrive.");
+  }
   out({ public_url: made.body.public_url, type: type.startsWith("video") ? "video" : type === "image/gif" ? "gif" : "image", use: "Pass public_url in the media list of post_create." });
 }
 

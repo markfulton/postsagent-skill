@@ -59,7 +59,8 @@ The lists are collected once a week, so one call per niche per week is enough. T
 | `post_get` | One post with each network's live status, link and error. | 0 |
 | `posts_list` | Recent posts, with a status filter. | 0 |
 | `post_cancel` | Cancels a scheduled post (credits returned) or a draft. | 0 |
-| `media_upload_url` | Returns an upload address and the public URL for a local file up to 4 MB. `upload` in the script does both steps. | 0 |
+| `media_upload_url` | Returns an upload address and the public URL for a local file. `upload` in the script does both steps. `max_size` in the answer is the largest file the workspace takes; `upload_page` is a link the user opens to send a file from a phone. | 0 |
+| `media_upload_status` | Says whether a file above 4 MB has arrived and can be posted. | 0 |
 | `pinterest_boards` | Boards of a Pinterest account. A Pinterest post needs `options.boardId`, and a video Pin also needs `options.coverImageUrl`. | 0 |
 
 A post looks like this:

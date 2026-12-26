@@ -117,9 +117,9 @@ Wait until the preview of the image shows in the dialog. For a video, wait until
 
 ### 8. Show it and stop
 
-Take a screenshot of the dialog. It must show the text with its paragraphs, the image preview when there is one, and the Post button not pressed.
+Take a screenshot of the dialog. It must show the text with its paragraphs, the image preview when there is one, and the button at the bottom not pressed. That button reads Post or Next. On some accounts Facebook shows Next first, then Post on a second screen.
 
-Show the screenshot to the user and say: "It is in the composer on your profile. Check it and press Post."
+Show the screenshot to the user and say: "It is in the composer on your profile. Check it and press Post. If the button says Next, press that first." The first time you do this for a user, add: "Facebook's terms restrict automated activity on personal accounts, so keep it to posts you would write yourself, at the pace you would post them."
 
 Then call `profile_post_update` with the `id` and `"status": "staged"`. Leave the tab open and do nothing more in it.
 
@@ -135,7 +135,7 @@ Give the user everything in one message:
 
 1. The final text in a copy block.
 2. The image file, or its address.
-3. This sentence: "Open Facebook, click the box at the top of your feed, paste the text, add the image and press Post."
+3. This sentence: "Open Facebook, click the box at the top of your feed, paste the text, add the image and press Post. If the button says Next, press that first."
 
 Save it with `profile_post_stage` the same way, and mark it `posted` when they tell you it is up.
 

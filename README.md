@@ -59,7 +59,7 @@ The skill teaches your agent 34 actions and what each one costs. Your agent chec
 | **Find what to post** | Reads the posts that went viral in your niche this week. Each one comes with its hook, its numbers, why it worked, an angle for your own post and a screenshot. | 1 |
 | **Search any topic** | Searches public posts live on TikTok, Instagram, YouTube, LinkedIn, X and Threads, and returns the strongest ones with their numbers. | 1 |
 | **Post** | Publishes, schedules and drafts on ten networks. Every post is checked against the network's rules first. | 9 |
-| **Reach a personal profile** | Fills the post box on a personal Facebook timeline in your own browser, where no API can post. One click publishes it. | 3 |
+| **Reach a personal profile** | Fills the post box on a personal Facebook timeline in your own browser, where no API can post. You press Post. | 3 |
 | **Answer** | Reads and answers comments on six networks, and direct messages on Instagram and X. | 7 |
 | **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts and Instagram audience data. | 5 |
 
@@ -84,11 +84,12 @@ A niche's list costs 1 credit, and the free starting credits cover it.
 
 Facebook has no API for personal profiles, so posting tools stop at Pages. This skill goes the rest of the way to the timeline.
 
-Say "put this on my personal Facebook profile" and the agent opens Facebook in the browser where you are already signed in. It clicks the post box on the timeline and puts in the text and the image. Then it shows you a screenshot of the finished post. One click on Post publishes it.
+Say "put this on my personal Facebook profile" and the agent opens Facebook in the browser where you are already signed in. It clicks the post box on the timeline and puts in the text and the image. Then it shows you a screenshot of the finished post. You check it and press Post (on some accounts the button says Next first).
 
 - Before it adds a word, the agent checks that the open composer is the personal timeline. It refuses a group composer or a Page composer.
 - You stay signed in the way you already are. The agent never sees a password.
 - A profile post costs 0 credits.
+- Facebook's terms restrict automated activity on personal accounts, so keep it to posts you would write yourself, at the pace you would post them.
 - In an agent app with no browser control, the agent hands over the final text and the image, ready to paste.
 
 ## See what is working

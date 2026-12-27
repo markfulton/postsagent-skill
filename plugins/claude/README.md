@@ -32,6 +32,18 @@ This plugin connects Claude to the PostsAgent server and adds four skills.
 
 A PostsAgent account. A new account starts with 25 free credits and no card. One credit is one post to one network. X costs 2, or 10 with a link. Comments, reviews, comment automations, results and live search need a paid plan. Current prices are at https://postsagent.com/pricing.
 
+## What the server's tools can do in your name
+
+These are the PostsAgent tools that send, publish, delete, pay or change access. They work on the accounts you connected.
+
+- **Publish:** publish, schedule or draft a post, send a failed post again, and change the text of a published post on the networks that allow it. Change the details of a YouTube video, such as its title or who can see it.
+- **Send:** write public comments and replies, answer Google Business reviews, and send direct messages. An Instagram comment automation keeps sending direct messages and public replies by itself until you pause or delete it.
+- **Delete:** cancel a scheduled post or draft. Delete a published post, a comment, your reply to a review, a comment automation or an uploaded file. These deletions cannot be undone. It can also hide a comment and show it again.
+- **Pay:** posts, replies, messages, results and made images use credits from your PostsAgent balance. To buy more credits, it gives you a checkout link and you pay on that page yourself. No tool charges your card.
+- **Change access:** give you a link to connect a social account, and disconnect an account. You approve each new account on the network's own page.
+
+Everything else only reads or prepares, such as listing your posts, reading comments, looking up results, uploading a file or checking a post before it goes out.
+
 ## What it can and cannot do
 
 - It acts only on the social accounts you connect, with the permissions you leave ticked when you press Allow.

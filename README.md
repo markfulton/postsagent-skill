@@ -21,7 +21,7 @@
   <img alt="Stars" src="https://img.shields.io/github/stars/markfulton/postsagent-skill?style=flat-square&color=2563ff&logo=github&logoColor=white&label=Stars">
   <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-4fa9ff?style=flat-square">
   <img alt="Agent Skill format" src="https://img.shields.io/badge/Agent_Skill-SKILL.md-2563ff?style=flat-square">
-  <img alt="34 tools" src="https://img.shields.io/badge/Tools-34-4fa9ff?style=flat-square">
+  <img alt="60 tools" src="https://img.shields.io/badge/Tools-60-4fa9ff?style=flat-square">
   <img alt="10 networks" src="https://img.shields.io/badge/Networks-10-2563ff?style=flat-square">
   <img alt="No dependencies, Node 18 or newer" src="https://img.shields.io/badge/Dependencies-none-4fa9ff?style=flat-square">
 </p>
@@ -50,7 +50,7 @@ You ask in plain words. Your agent does the posting.
   <img src="assets/demo.webp" width="838" alt="You: Post our launch note to LinkedIn, X and Threads tomorrow at 9. Your agent: Scheduled for tomorrow at 9:00 AM. 3 networks, 4 credits.">
 </p>
 
-The skill teaches your agent 34 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
+The skill teaches your agent 60 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
 
 ### One skill, six jobs
 
@@ -58,12 +58,12 @@ The skill teaches your agent 34 actions and what each one costs. Your agent chec
 | --- | --- | :---: |
 | **Find what to post** | Reads the posts that went viral in your niche this week. Each one comes with its hook, its numbers, why it worked, an angle for your own post and a screenshot. | 1 |
 | **Search any topic** | Searches public posts live on TikTok, Instagram, YouTube, LinkedIn, X and Threads, and returns the strongest ones with their numbers. | 1 |
-| **Post** | Publishes, schedules and drafts on ten networks. Every post is checked against the network's rules first. | 9 |
+| **Post** | Publishes, schedules and drafts on ten networks, and changes, retries or deletes a post. Sets what each network offers: Stories, trial reels, threads, polls, tags and the AI label. Every post is checked against the network's rules first. | 23 |
 | **Reach a personal profile** | Fills the post box on a personal Facebook timeline in your own browser, where no API can post. You press Post. | 3 |
-| **Answer** | Reads and answers comments on six networks, and direct messages on Instagram and X. | 7 |
-| **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts and Instagram audience data. | 5 |
+| **Answer** | Reads and answers comments on six networks, direct messages on Instagram and X, and Google Business reviews. Sends a direct message when an Instagram comment has your keyword. | 16 |
+| **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts, Instagram audience data and Google Business numbers. | 8 |
 
-Eight more tools cover accounts, credits, prices and the activity feed. That is 34 in all, the same 34 the MCP server runs.
+Eight more tools cover accounts, credits, prices and the activity feed. That is 60 in all, the same 60 the MCP server runs.
 
 ## Know what to post
 
@@ -158,7 +158,7 @@ Answer and review:
 
 Post results cover impressions, reach, likes, comments, shares, saves, clicks and views, in total and for each network.
 
-Posting, scheduling, drafts and the weekly trends work on every account. Live search, comments, direct messages and results come with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=networks-plans).
+Posting, scheduling, drafts and the weekly trends work on every account. Live search, comments, direct messages, reviews, comment automations and results come with a [paid plan](https://postsagent.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=postsagent-skill&utm_content=networks-plans).
 
 ## Built to hand to an agent
 
@@ -177,21 +177,25 @@ PostsAgent is also a remote MCP server with browser sign-in, so there is no key 
 https://postsagent.com/mcp
 ```
 
-The MCP server and this skill run the same 34 tools. Use whichever your agent app handles best.
+The MCP server and this skill run the same 60 tools. Use whichever your agent app handles best.
 
 <details>
-<summary><strong>All 34 tools</strong></summary>
+<summary><strong>All 60 tools</strong></summary>
 
 <br>
 
 | Job | Tools |
 | --- | --- |
 | Find what to post | `trends_list`, `search_posts` |
-| Post | `post_validate`, `post_create`, `post_schedule`, `post_get`, `posts_list`, `post_cancel`, `media_upload_url`, `media_upload_status`, `pinterest_boards` |
+| Post | `post_options`, `post_validate`, `post_create`, `post_schedule`, `post_update`, `post_retry`, `post_edit`, `post_delete`, `post_get`, `posts_list`, `post_cancel` |
+| Media and captions | `media_upload_url`, `media_upload_status`, `media_delete`, `image_create`, `caption_write` |
+| Network lookups | `pinterest_boards`, `instagram_audio_search`, `tiktok_creator_info`, `linkedin_company_lookup`, `youtube_playlists`, `youtube_video_get`, `youtube_video_update` |
 | Personal profile | `profile_post_stage`, `profile_post_update`, `profile_posts_list` |
 | Comments | `comments_list`, `comment_reply`, `comment_hide`, `comment_delete` |
 | Direct messages | `messages_list`, `messages_get`, `message_send` |
-| Results | `analytics_post`, `analytics_posts`, `analytics_followers`, `instagram_insights`, `instagram_demographics` |
+| Instagram comment automations | `comment_automations_list`, `comment_automation_posts`, `comment_automation_create`, `comment_automation_update`, `comment_automation_delete`, `comment_automation_runs` |
+| Google Business reviews | `reviews_list`, `review_reply`, `review_reply_delete` |
+| Results | `analytics_post`, `analytics_posts`, `analytics_followers`, `network_posts_list`, `instagram_insights`, `instagram_demographics`, `google_business_performance`, `google_business_keywords` |
 | Accounts and credits | `whoami`, `accounts_list`, `accounts_connect`, `accounts_disconnect`, `credits_balance`, `credits_buy`, `pricing`, `activity_list` |
 
 </details>

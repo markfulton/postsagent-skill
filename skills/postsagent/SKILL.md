@@ -1,6 +1,6 @@
 ---
 name: postsagent
-description: Publish, schedule and draft social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent. Finds what is going viral this week in the user's niche, with hooks and numbers, and searches public posts live on six networks, before a post is written. Stages a post on the user's personal Facebook profile, where no API can publish, by filling the composer in the user's own browser for them to post. Also reads and answers comments, reads and sends direct messages on Instagram and X, and reports what is working: results for each post, an account's posts ranked by a metric, follower counts and Instagram audience data. Use it when the user asks to post, schedule, cross-post, find what to post about or what is trending, search a network for a topic, post to their personal Facebook profile or timeline, check what was published, reply to comments, check a post's numbers or which posts worked, or manage connected social accounts.
+description: Publish, schedule, draft, change and delete social posts on X, LinkedIn, Instagram, Facebook, Threads, Bluesky, TikTok, YouTube, Pinterest and Google Business through PostsAgent, with each network's own settings: Stories, trial reels, threads, polls, tags and the AI label. Finds what is going viral this week in the user's niche and searches public posts live on six networks. Stages a post on the user's personal Facebook profile by filling the composer in their own browser. Answers comments and Google Business reviews, runs Instagram comment automations, reads and sends direct messages on Instagram and X, and reports results, follower counts and audience data. Use it when the user asks to post, schedule, cross-post, edit or delete a post, label a post as made with AI, find what to post about or what is trending, post to their personal Facebook profile or timeline, reply to comments or reviews, see which posts worked, or manage connected social accounts.
 ---
 
 # PostsAgent
@@ -25,7 +25,7 @@ The script prints the JSON result. On an error it prints `{ "error": "<code>", "
 
 Start every session with `whoami`. It returns the plan, the credit balance, the number of connected accounts and what this key may do.
 
-Comments, direct messages and analytics are for paid plans. On an account with no plan those tools answer `plan_required` and charge nothing. Tell the person, and give them the pricing link from the message.
+Comments, direct messages, reviews, comment automations and analytics are for paid plans. On an account with no plan those tools answer `plan_required` and charge nothing. Tell the person, and give them the pricing link from the message.
 
 ## What to post: trends
 
@@ -53,14 +53,22 @@ The lists are collected once a week, so one call per niche per week is enough. T
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
+| `post_options` | Every setting a network takes, with its values and limits. Optional `platform`. | 0 |
 | `post_validate` | Checks a post against each network's rules and returns the cost. Saves nothing. | 0 |
-| `post_create` | Publishes (`when: "now"`), schedules (an ISO 8601 time with an offset) or saves a draft (no `when`). | 1 per network. X: 2, or 10 with a link. Drafts: 0 |
+| `post_create` | Publishes (`when: "now"`), schedules (an ISO 8601 time with an offset) or saves a draft (no `when`). | 1 per network. X: 2, or 10 with a link, for each post of a thread. Drafts: 0 |
 | `post_schedule` | Sends a draft now or at a time. | as above |
+| `post_update` | Changes a draft or a scheduled post: text, media, settings, AI label or time (`when`). A new time alone keeps the id. Other changes to a scheduled post return a new id, with the old one in `replaces`. | 0 for a draft or a new time |
+| `post_retry` | Sends a failed or partial post again, only to the networks that refused it. | as `post_create` |
+| `post_edit` | Changes the text of a published post on X, Facebook, LinkedIn or Google Business. X needs X Premium and allows it for an hour. | 1. X: 2, or 10 with a link |
+| `post_delete` | Deletes a published post for good and lists any network where it has to be deleted by hand. Ask the user first. | 1 per network it is deleted from |
 | `post_get` | One post with each network's live status, link and error. | 0 |
 | `posts_list` | Recent posts, with a status filter. | 0 |
 | `post_cancel` | Cancels a scheduled post (credits returned) or a draft. | 0 |
 | `media_upload_url` | Returns an upload address and the public URL for a local file. `upload` in the script does both steps. `max_size` in the answer is the largest file the workspace takes; `upload_page` is a link the user opens to send a file from a phone. | 0 |
 | `media_upload_status` | Says whether a file above 4 MB has arrived and can be posted. | 0 |
+| `media_delete` | Deletes an uploaded file that no waiting post uses. | 0 |
+| `image_create` | Makes an image from a description and returns its public address. | 10 |
+| `caption_write` | Writes a caption from a description. You can write it yourself for free; use it only when the user asks for it. | 2 |
 | `pinterest_boards` | Boards of a Pinterest account. A Pinterest post needs `options.boardId`, and a video Pin also needs `options.coverImageUrl`. | 0 |
 
 A post looks like this:
@@ -83,6 +91,28 @@ Rules that matter:
 - When the user runs more than one brand, their accounts are sorted into groups. Pass `group` (the group's name from `accounts_list`) on `post_validate` and `post_create`; a destination that names only a network then means that network's account in that group.
 - Credits are returned for any network that fails and for scheduled posts that are canceled.
 - Platform names: `twitter` (X), `linkedin`, `instagram`, `facebook`, `threads`, `bluesky`, `tiktok`, `youtube`, `pinterest`, `googlebusiness`.
+
+### Network settings and the AI label
+
+Each destination takes `options` for what its network offers beyond text and media. Call `post_options` with the platform for the full list. The ones asked for most:
+
+- **AI label.** Pass `ai_label: true` on the post when its images or video were made with AI and the user wants it labeled. It turns on the network's own label on Instagram, TikTok, YouTube and Facebook videos. It is set when the post is made, so ask before publishing, not after.
+- **Instagram.** `trialParams: {"graduationStrategy": "MANUAL"}` publishes a trial reel (`SS_PERFORMANCE` lets Instagram share it with followers when it does well). `contentType: "story"`, `coverUrl`, `collaborators`, `audioConfiguration` with an id from `instagram_audio_search`.
+- **X.** `threadItems` for a thread, `poll`, `replySettings`, `longPost` for X Premium.
+- **TikTok.** `privacyLevel` (`tiktok_creator_info` says which levels the account has), `disableComment`, `draft: true` to send it to the TikTok inbox.
+- **YouTube.** `title`, `visibility`, `tags`, `firstComment`, `playlistId` from `youtube_playlists`.
+- **LinkedIn.** A PDF as media with type `document` and `documentTitle`, `mentions` with a urn from `linkedin_company_lookup`, `articleUrl`.
+- **Facebook.** `contentType: "reel"` or `"story"`, `link`.
+- **Google Business.** `topicType` for events and offers, `callToActionType` with `callToActionUrl`.
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `instagram_audio_search` | Tracks for a Reel, or trending ones. Needs an account connected with `login: "facebook"`. | 0 |
+| `tiktok_creator_info` | What a TikTok account can use. | 0 |
+| `linkedin_company_lookup` | A company page to tag. | 0 |
+| `youtube_playlists` | Playlists of a channel. | 0 |
+| `youtube_video_get` | Title, description and settings of a video on the channel. | 0 |
+| `youtube_video_update` | Changes them, the thumbnail, or the playlist. | 1 |
 
 ### Pinterest
 
@@ -141,7 +171,7 @@ A post for several networks and the personal profile is two calls: `post_create`
 | --- | --- |
 | `whoami` | Workspace, plan, balance, connected accounts, permissions. |
 | `accounts_list` | Connected accounts with their ids. When the workspace sorts its accounts into groups (brands or clients), each account shows its group; pass `group` to list one group. |
-| `accounts_connect` | A link the user opens to connect one network. An agent cannot finish this step. Pass `group` to file the new account under a group. |
+| `accounts_connect` | A link the user opens to connect one network. An agent cannot finish this step. Pass `group` to file the new account under a group, `account_id` to connect an account again, and for Instagram `login: "facebook"` when catalog audio or place tags are wanted. |
 | `accounts_disconnect` | Removes one account. Ask the user first. |
 | `credits_balance` | Balance and the last ten movements. |
 | `credits_buy` | A checkout link for a top-up. Give it to the user. |
@@ -173,12 +203,40 @@ Work on Instagram professional accounts and on X. They are off by default: the w
 
 Instagram delivers a message only within 24 hours of that person's last message to the account. Pass `idempotency_key` on `message_send`. Show the user the text and the recipient before sending unless they asked otherwise.
 
+## Instagram comment automations
+
+An automation sends a direct message to a person whose comment has a keyword. These tools need the same permission as direct messages.
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `comment_automations_list` | The automations, with their status and runs. | 0 |
+| `comment_automation_posts` | Posts of the account that one can watch. | 0 |
+| `comment_automation_create` | Sets one up: `name`, `posts` (`any` or `specific` with `platform_post_id`), `keywords`, `message`, optional `public_replies`, `match`, `opener`. | 0, then 1 for each comment that sets it off |
+| `comment_automation_update` | Changes one, or pauses and restarts it with `status`. | 0 |
+| `comment_automation_delete` | Deletes one for good. | 0 |
+| `comment_automation_runs` | The comments that set it off and what was sent. | 0 |
+
+It runs by itself until it is paused. Show the user the keywords, the message and the public replies before creating it.
+
+## Google Business reviews and numbers
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `reviews_list` | Reviews of a location, with the average rating. | 0 |
+| `review_reply` | Writes the public reply to one. A new reply replaces the old one. | 1 |
+| `review_reply_delete` | Deletes the reply. | 0 |
+| `google_business_performance` | Views, calls, directions, website clicks for up to 540 `days`. | 1 |
+| `google_business_keywords` | The words people searched for. | 1 |
+
+Show the user a reply before sending it unless they asked for replies without review.
+
 ## Results
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
 | `analytics_post` | Impressions, reach, likes, comments, shares, saves, clicks and views for one post, in total and per network. | 1 |
 | `analytics_posts` | An account's posts with their numbers for a date range (`from`, `to` as YYYY-MM-DD, 90 days back by default). `sort_by` takes `date`, `likes`, `comments`, `impressions`, `views`, `shares`, `saves`, `clicks` or `engagement`, with `order` (`asc`, `desc`) and `limit` (1 to 100). | 1 |
+| `network_posts_list` | An account's recent posts from the network itself, including those made in its own app, or one post by `url`. | 1 |
 | `analytics_followers` | Follower count. Facebook, Instagram, LinkedIn company pages, YouTube, Pinterest, Bluesky. | 1 |
 | `instagram_insights` | Reach, views, accounts engaged and interactions for an Instagram professional account, for a range of up to 90 days (`since`, `until`). | 1 |
 | `instagram_demographics` | Age, city, country and gender of an Instagram audience. | 1 |

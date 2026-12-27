@@ -50,7 +50,7 @@ Tell the person, in a few lines:
 - their plan, credit balance and connected accounts,
 - two things they can ask for now, such as a post on two networks or a post scheduled for tomorrow morning.
 
-Comments, direct messages and results are part of the paid plans. Direct messages are also off for a key until the account owner switches them on at https://postsagent.com/dashboard/agent. Say so only if the person asks for one of those.
+Comments, direct messages, reviews, comment automations and results are part of the paid plans. Direct messages are also off for a key until the account owner switches them on at https://postsagent.com/dashboard/agent. Say so only if the person asks for one of those.
 
 ## Rules that always apply
 

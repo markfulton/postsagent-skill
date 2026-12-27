@@ -1,6 +1,6 @@
 ---
 name: review-results
-description: Report how the user's social posts did with PostsAgent and what to do next. Use it when the user asks which posts worked, for a weekly or monthly social report, for a post's numbers, follower counts, or Instagram reach and audience data.
+description: Report how the user's social posts did with PostsAgent and what to do next. Use it when the user asks which posts worked, for a weekly or monthly social report, for a post's numbers, follower counts, Instagram reach and audience data, or how a Google Business location is doing.
 ---
 
 # Review results
@@ -14,6 +14,8 @@ Results need a paid PostsAgent plan. If a tool answers `plan_required`, nothing 
 5. Add `analytics_followers` for the follower count. For an Instagram professional account, `instagram_insights` gives reach and `instagram_demographics` gives the audience.
 6. End with one or two things to try next, each tied to a number in the report. Offer to draft the first one with the `post` skill.
 
-`analytics_post` gives one post in detail.
+`analytics_post` gives one post in detail. `network_posts_list` lists an account's recent posts from the network itself, including the ones made in its own app.
+
+For a Google Business location, `google_business_performance` gives views, calls, direction requests and website clicks, and `google_business_keywords` gives the words people searched for.
 
 Networks report numbers late, some by up to 48 hours. Say so when a post is newer than that. When a network does not report a number, write "not reported" and never estimate it.

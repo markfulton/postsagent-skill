@@ -13,11 +13,7 @@ This plugin connects Claude to the PostsAgent server and adds four skills.
 
 ## Set up
 
-1. Install the plugin. In Claude Code:
-   ```
-   /plugin marketplace add markfulton/postsagent-skill
-   /plugin install postsagent@postsagent
-   ```
+1. Add PostsAgent from the plugin directory in Claude.
 2. Connect PostsAgent when Claude asks. Your browser opens, you sign in and press Allow. There is no key to paste.
 3. Ask Claude to connect a social account. It gives you a link, and you approve the connection on that network's own page.
 
@@ -30,7 +26,7 @@ This plugin connects Claude to the PostsAgent server and adds four skills.
 
 ## What it needs
 
-A PostsAgent account. A new account starts with 25 free credits and no card. One credit is one post to one network. X costs 2, or 10 with a link. Comments, reviews, comment automations, results and live search need a paid plan. Current prices are at https://postsagent.com/pricing.
+A PostsAgent account. A new account starts with 25 free credits and no card. One credit is one post to one network. X costs 2, or 10 with a link. Comments, reviews, comment automations, results and live search need a paid plan. Current prices are on the pricing page of the PostsAgent website.
 
 ## What the server's tools can do in your name
 
@@ -50,11 +46,11 @@ Everything else only reads or prepares, such as listing your posts, reading comm
 - Direct messages are off unless you tick them. Instagram comment automations send direct messages, so they need the same tick.
 - The skills show you a post or a reply before it goes out, unless you have already said exactly what to send.
 - The plugin itself is text and one server address. It runs no program on your computer and stores nothing there.
-- Your posts and media go to PostsAgent and the networks you choose. The privacy policy is at https://postsagent.com/privacy.
+- Your posts and media go to PostsAgent and the networks you choose. The privacy policy is linked from this plugin's listing.
 - To disconnect, open Your agent in the PostsAgent dashboard or remove the connection in Claude.
 
 ## Help
 
-https://postsagent.com/support or support@postsagent.com
+The support page is linked from this plugin's listing.
 
 MIT license.

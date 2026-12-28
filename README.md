@@ -200,6 +200,15 @@ The MCP server and this skill run the same 60 tools. Use whichever your agent ap
 
 </details>
 
+## Use Claude? There is a plugin
+
+The PostsAgent plugin is in Claude's plugin directory. It connects the MCP server and adds four skills. To add it from this repository in Claude Code instead, send Claude these two lines:
+
+```
+/plugin marketplace add markfulton/postsagent-skill
+/plugin install postsagent@postsagent
+```
+
 ## What is in this repository
 
 | Path | What it is |

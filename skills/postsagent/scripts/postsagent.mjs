@@ -25,7 +25,7 @@ const TOOLS = [
   "network_posts_list", "reviews_list", "review_reply", "review_reply_delete", "google_business_performance", "google_business_keywords",
   "comment_automations_list", "comment_automation_create", "comment_automation_update", "comment_automation_delete", "comment_automation_runs",
   "comment_automation_posts", "instagram_audio_search", "youtube_playlists", "youtube_video_get", "youtube_video_update", "tiktok_creator_info",
-  "linkedin_company_lookup", "caption_write", "image_create",
+  "linkedin_company_lookup", "caption_write",
 ];
 
 const MIME = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif", ".webp": "image/webp", ".mp4": "video/mp4", ".mov": "video/quicktime", ".pdf": "application/pdf" };

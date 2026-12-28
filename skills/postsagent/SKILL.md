@@ -67,7 +67,6 @@ The lists are collected once a week, so one call per niche per week is enough. T
 | `media_upload_url` | Returns an upload address and the public URL for a local file. `upload` in the script does both steps. `max_size` in the answer is the largest file the workspace takes; `upload_page` is a link the user opens to send a file from a phone. | 0 |
 | `media_upload_status` | Says whether a file above 4 MB has arrived and can be posted. | 0 |
 | `media_delete` | Deletes an uploaded file that no waiting post uses. | 0 |
-| `image_create` | Makes an image from a description and returns its public address. | 10 |
 | `caption_write` | Writes a caption from a description. You can write it yourself for free; use it only when the user asks for it. | 2 |
 | `pinterest_boards` | Boards of a Pinterest account. A Pinterest post needs `options.boardId`, and a video Pin also needs `options.coverImageUrl`. | 0 |
 

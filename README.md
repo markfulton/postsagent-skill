@@ -21,7 +21,7 @@
   <img alt="Stars" src="https://img.shields.io/github/stars/markfulton/postsagent-skill?style=flat-square&color=2563ff&logo=github&logoColor=white&label=Stars">
   <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-4fa9ff?style=flat-square">
   <img alt="Agent Skill format" src="https://img.shields.io/badge/Agent_Skill-SKILL.md-2563ff?style=flat-square">
-  <img alt="60 tools" src="https://img.shields.io/badge/Tools-60-4fa9ff?style=flat-square">
+  <img alt="59 tools" src="https://img.shields.io/badge/Tools-59-4fa9ff?style=flat-square">
   <img alt="10 networks" src="https://img.shields.io/badge/Networks-10-2563ff?style=flat-square">
   <img alt="No dependencies, Node 18 or newer" src="https://img.shields.io/badge/Dependencies-none-4fa9ff?style=flat-square">
 </p>
@@ -50,7 +50,7 @@ You ask in plain words. Your agent does the posting.
   <img src="assets/demo.webp" width="838" alt="You: Post our launch note to LinkedIn, X and Threads tomorrow at 9. Your agent: Scheduled for tomorrow at 9:00 AM. 3 networks, 4 credits.">
 </p>
 
-The skill teaches your agent 60 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
+The skill teaches your agent 59 actions and what each one costs. Your agent checks each post against the network's rules and tells you the cost before anything goes out.
 
 ### One skill, six jobs
 
@@ -58,12 +58,12 @@ The skill teaches your agent 60 actions and what each one costs. Your agent chec
 | --- | --- | :---: |
 | **Find what to post** | Reads the posts that went viral in your niche this week. Each one comes with its hook, its numbers, why it worked, an angle for your own post and a screenshot. | 1 |
 | **Search any topic** | Searches public posts live on TikTok, Instagram, YouTube, LinkedIn, X and Threads, and returns the strongest ones with their numbers. | 1 |
-| **Post** | Publishes, schedules and drafts on ten networks, and changes, retries or deletes a post. Sets what each network offers: Stories, trial reels, threads, polls, tags and the AI label. Every post is checked against the network's rules first. | 23 |
+| **Post** | Publishes, schedules and drafts on ten networks, and changes, retries or deletes a post. Sets what each network offers: Stories, trial reels, threads, polls, tags and the AI label. Every post is checked against the network's rules first. | 22 |
 | **Reach a personal profile** | Fills the post box on a personal Facebook timeline in your own browser, where no API can post. You press Post. | 3 |
 | **Answer** | Reads and answers comments on six networks, direct messages on Instagram and X, and Google Business reviews. Sends a direct message when an Instagram comment has your keyword. | 16 |
 | **See what is working** | Results for each post, an account's posts ranked by a number you pick, follower counts, Instagram audience data and Google Business numbers. | 8 |
 
-Eight more tools cover accounts, credits, prices and the activity feed. That is 60 in all, the same 60 the MCP server runs.
+Eight more tools cover accounts, credits, prices and the activity feed. That is 59 in all, the same 59 the MCP server runs.
 
 ## Know what to post
 
@@ -177,10 +177,10 @@ PostsAgent is also a remote MCP server with browser sign-in, so there is no key 
 https://postsagent.com/mcp
 ```
 
-The MCP server and this skill run the same 60 tools. Use whichever your agent app handles best.
+The MCP server and this skill run the same 59 tools. Use whichever your agent app handles best.
 
 <details>
-<summary><strong>All 60 tools</strong></summary>
+<summary><strong>All 59 tools</strong></summary>
 
 <br>
 
@@ -188,7 +188,7 @@ The MCP server and this skill run the same 60 tools. Use whichever your agent ap
 | --- | --- |
 | Find what to post | `trends_list`, `search_posts` |
 | Post | `post_options`, `post_validate`, `post_create`, `post_schedule`, `post_update`, `post_retry`, `post_edit`, `post_delete`, `post_get`, `posts_list`, `post_cancel` |
-| Media and captions | `media_upload_url`, `media_upload_status`, `media_delete`, `image_create`, `caption_write` |
+| Media and captions | `media_upload_url`, `media_upload_status`, `media_delete`, `caption_write` |
 | Network lookups | `pinterest_boards`, `instagram_audio_search`, `tiktok_creator_info`, `linkedin_company_lookup`, `youtube_playlists`, `youtube_video_get`, `youtube_video_update` |
 | Personal profile | `profile_post_stage`, `profile_post_update`, `profile_posts_list` |
 | Comments | `comments_list`, `comment_reply`, `comment_hide`, `comment_delete` |
